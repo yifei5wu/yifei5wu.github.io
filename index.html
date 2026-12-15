@@ -28,10 +28,8 @@
 <header class="masthead">
   <nav class="masthead__nav" aria-label="Site sections">
     <a href="#/" data-nav="home" class="is-active">Home</a>
-    <!-- Future sections (add a matching <article data-page="..."> below):
+    <a href="#/tools" data-nav="tools">Tools</a>
     <a href="#/research" data-nav="research">Research</a>
-    <a href="#/notes" data-nav="notes">Notes</a>
-    -->
   </nav>
 </header>
 
@@ -41,11 +39,12 @@
   <aside class="sidebar">
     <div class="sidebar__inner">
 
-      <div class="avatar">
-        <img src="assets/avatar.jpg" alt="Yifei Wu" width="220" height="220">
-      </div>
+      <div class="sidebar__profile">
+        <div class="avatar">
+          <img src="assets/avatar.jpg" alt="Yifei Wu" width="220" height="220">
+        </div>
 
-      <h1 class="name">Yifei Wu</h1>
+        <h1 class="name">Yifei Wu</h1>
 
       <ul class="contact">
         <li>
@@ -69,13 +68,21 @@
         <!-- Reserved for future entries: Google Scholar / LinkedIn / CV ... -->
 
       </ul>
+      </div>
 
-      <nav class="toc" aria-label="Table of contents">
+      <nav class="toc" data-toc="home" aria-label="Table of contents">
         <a href="#academic-background">Academic background</a>
         <a href="#research-and-work-experience">Research experience</a>
         <!-- Hidden until the section has content:
         <a href="#research-works">Research works</a>
         -->
+      </nav>
+
+      <nav class="toc" data-toc="tools" aria-label="Tools navigation" style="display: none;">
+        <a href="#tool-fastolga">FastOLGA</a>
+      </nav>
+
+      <nav class="toc" data-toc="research" aria-label="Research navigation" style="display: none;">
       </nav>
 
     </div>
@@ -134,6 +141,113 @@
       </footer>
 
     </article>
+
+    <article data-page="tools" style="display: none;">
+      <section id="tool-fastolga" class="tool-showcase">
+        <header class="tool-showcase__header">
+          <div class="tool-showcase__title-row">
+            <h2>FastOLGA</h2>
+            <a class="tool-showcase__repo" href="https://github.com/yifeiwu5/FastOLGA" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8a7.2 7.2 0 0 0-2.3 14c.4.1.5-.2.5-.4v-1.4c-2 .4-2.5-.9-2.5-.9-.4-.9-.9-1.2-.9-1.2-.7-.5 0-.5 0-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.6-.2-3.3-.8-3.3-3.5 0-.8.3-1.4.7-1.9-.1-.2-.3-1 .1-2 0 0 .6-.2 1.9.7a6.6 6.6 0 0 1 3.4 0c1.3-.9 1.9-.7 1.9-.7.4 1 .2 1.8.1 2 .4.5.7 1.1.7 1.9 0 2.7-1.7 3.3-3.3 3.5.3.2.5.7.5 1.4v2.1c0 .2.1.5.5.4A7.2 7.2 0 0 0 8 .8Z" fill="currentColor"/></svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+          <p class="tool-showcase__subtitle">
+            High-performance immune receptor generation probability (Pgen) computation built on OLGA.
+          </p>
+        </header>
+
+        <div class="tool-metrics">
+          <div class="tool-metric">
+            <span class="tool-metric__value">132,833 seq/s</span>
+            <span class="tool-metric__label">32-thread throughput (390,902 TRB)</span>
+          </div>
+          <div class="tool-metric">
+            <span class="tool-metric__value">33,981 seq/s</span>
+            <span class="tool-metric__label">Single-thread throughput</span>
+          </div>
+        </div>
+
+        <div class="tool-section">
+          <h3>Overview &amp; Motivation</h3>
+          <p>
+            FastOLGA is an architecture and algorithm engineering optimization of OLGA for computing generation probabilities (Pgen) of T-cell receptor (TCR) and B-cell receptor (BCR) CDR3 sequences generated through V(D)J recombination. Motivated by bottlenecks encountered when training and running models like <em>tcrsep</em>, it makes large-scale repertoire Pgen computation practical while preserving exact numerical results, the <code>olga</code> Python API, and CLI commands (<code>olga-compute_pgen</code>, <code>olga-generate_sequences</code>).
+          </p>
+          <p style="margin-top: 10px;">
+            <strong>Code availability:</strong> The source code and benchmark scripts are available at <a href="https://github.com/yifeiwu5/FastOLGA" target="_blank" rel="noopener">yifeiwu5/FastOLGA</a>.
+          </p>
+        </div>
+
+        <div class="tool-section">
+          <h3>Benchmarks</h3>
+          <figure class="work-entry__figure">
+            <img src="assets/figures/benchmark_runtime.png" alt="FastOLGA runtime comparison across dataset sizes">
+            <figcaption>Figure 1: Wall-clock runtime comparison across human TRB datasets.</figcaption>
+          </figure>
+          <figure class="work-entry__figure">
+            <img src="assets/figures/benchmark_thread_runtime.png" alt="FastOLGA thread scaling benchmark">
+            <figcaption>Figure 2: Thread-scaling runtime comparison (1 to 32 threads).</figcaption>
+          </figure>
+
+          <table class="tool-table">
+            <thead>
+              <tr>
+                <th>Threads</th>
+                <th>Throughput (390,902 human TRB CDR3)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>33,981 seq/s</td></tr>
+              <tr><td>2</td><td>56,533 seq/s</td></tr>
+              <tr><td>4</td><td>83,744 seq/s</td></tr>
+              <tr><td>8</td><td>109,813 seq/s</td></tr>
+              <tr><td>16</td><td>123,688 seq/s</td></tr>
+              <tr><td>32</td><td>132,833 seq/s</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tool-section">
+          <h3>Key Optimizations</h3>
+          <ul class="tool-list">
+            <li><strong>Workflow separation:</strong> Profiled end-to-end Pgen computation and decoupled Python orchestration overhead from numerical kernels.</li>
+            <li><strong>DP reformulation:</strong> Reformulated dynamic programming and precomputed reusable model-level tables to eliminate redundant work across sequences.</li>
+            <li><strong>JIT-compiled kernels:</strong> Moved hot germline-alignment and insertion/deletion kernels to Numba JIT with flat contiguous arrays.</li>
+            <li><strong>Batched preparation:</strong> Batched sequence encoding and V/J mask preparation while reusing shared model data.</li>
+            <li><strong>Adaptive pipeline:</strong> Introduced an adaptive multi-threaded block pipeline that overlaps preparation and computation.</li>
+          </ul>
+        </div>
+
+        <div class="tool-section">
+          <h3>Usage</h3>
+          <p>
+            FastOLGA does not change the original invocation pattern, command-line options, or Python API. For complete usage documentation and examples, see the original OLGA repository:
+            <a href="https://github.com/statbiophys/OLGA" target="_blank" rel="noopener">statbiophys/OLGA</a>.
+          </p>
+        </div>
+
+        <div class="tool-section">
+          <h3>References</h3>
+          <ol class="tool-refs">
+            <li>Sethna Z, Elhanati Y, Callan CG Jr, Walczak AM, Mora T. OLGA: fast computation of generation probabilities of B- and T-cell receptor amino acid sequences and motifs. <em>Bioinformatics</em>. 2019;35(17):2974-2981. doi: <a href="https://doi.org/10.1093/bioinformatics/btz035" target="_blank" rel="noopener">10.1093/bioinformatics/btz035</a>.</li>
+            <li>Marcou Q, Mora T, Walczak AM. High-throughput immune repertoire analysis with IGoR. <em>Nature Communications</em>. 2018;9:561. doi: <a href="https://doi.org/10.1038/s41467-018-02832-w" target="_blank" rel="noopener">10.1038/s41467-018-02832-w</a>.</li>
+            <li>Murugan A, Mora T, Walczak AM, Callan CG Jr. Statistical inference of the generation probability of T-cell receptors from sequence repertoires. <em>Proceedings of the National Academy of Sciences</em>. 2012;109(40):16161-16166. doi: <a href="https://doi.org/10.1073/pnas.1212755109" target="_blank" rel="noopener">10.1073/pnas.1212755109</a>.</li>
+            <li>Lam SK, Pitrou A, Seibert S. Numba: a LLVM-based Python JIT compiler. <em>Proceedings of the Second Workshop on the LLVM Compiler Infrastructure in HPC (LLVM-HPC 2015)</em>. 2015. doi: <a href="https://doi.org/10.1145/2833157.2833162" target="_blank" rel="noopener">10.1145/2833157.2833162</a>.</li>
+            <li>A Comparative Study of OpenMP Scheduling Algorithm Selection Strategies. <em>arXiv:2507.20312</em>. 2025. <a href="https://arxiv.org/abs/2507.20312" target="_blank" rel="noopener">https://arxiv.org/abs/2507.20312</a>.</li>
+          </ol>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>&copy; 2026 Yifei Wu</p>
+      </footer>
+    </article>
+
+    <article data-page="research" style="display: none;">
+      <footer class="footer">
+        <p>&copy; 2026 Yifei Wu</p>
+      </footer>
+    </article>
     </div>
   </main>
 
@@ -143,6 +257,7 @@
 (function () {
   var container = document.getElementById('page-container');
   var pages = Array.prototype.slice.call(container.querySelectorAll('[data-page]'));
+  var tocs = Array.prototype.slice.call(document.querySelectorAll('.toc[data-toc]'));
   var navLinks = Array.prototype.slice.call(document.querySelectorAll('.masthead__nav a[data-nav]'));
   var FADE_MS = 180;
   var current = null;
@@ -163,7 +278,11 @@
   function render(name) {
     var target = findPage(name) || findPage('home');
     var targetName = target.getAttribute('data-page');
+    document.body.setAttribute('data-active-page', targetName);
     pages.forEach(function (p) { p.style.display = p === target ? '' : 'none'; });
+    tocs.forEach(function (t) {
+      t.style.display = t.getAttribute('data-toc') === targetName ? '' : 'none';
+    });
     current = target;
     navLinks.forEach(function (a) {
       a.classList.toggle('is-active', a.getAttribute('data-nav') === targetName);
