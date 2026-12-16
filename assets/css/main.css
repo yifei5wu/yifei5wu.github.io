@@ -157,6 +157,8 @@ code {
 }
 
 .ctrl-pill {
+  -webkit-appearance: none;
+  appearance: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -650,7 +652,10 @@ section h2 {
 
 .lightbox {
   position: fixed;
-  inset: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   z-index: 100;
   display: flex;
   align-items: center;
@@ -704,6 +709,8 @@ section h2 {
 }
 
 .lightbox__close {
+  -webkit-appearance: none;
+  appearance: none;
   position: fixed;
   top: 18px;
   right: 20px;
