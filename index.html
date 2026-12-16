@@ -6,6 +6,21 @@
 <title>Yifei Wu</title>
 <meta name="description" content="Yifei Wu — undergraduate student in Bioinformatics at Central South University. Personal homepage.">
 <link rel="icon" type="image/jpeg" href="assets/avatar.jpg">
+<script>
+(function () {
+  var theme = null;
+  var lang = null;
+  try {
+    theme = localStorage.getItem('theme');
+    lang = localStorage.getItem('lang');
+  } catch (e) {}
+  if (theme !== 'light' && theme !== 'dark') {
+    theme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', theme);
+  document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+})();
+</script>
 <link rel="stylesheet" href="assets/css/main.css">
 <script type="application/ld+json">
 {
@@ -23,14 +38,35 @@
 }
 </script>
 </head>
-<body>
+<body data-active-page="home">
 
 <header class="masthead">
-  <nav class="masthead__nav" aria-label="Site sections">
-    <a href="#/" data-nav="home" class="is-active">Home</a>
-    <a href="#/tools" data-nav="tools">Tools</a>
-    <a href="#/research" data-nav="research">Research</a>
-  </nav>
+  <div class="masthead__inner">
+    <nav class="masthead__nav" data-i18n-aria="navAria" aria-label="Site sections">
+      <a href="#/" data-nav="home" data-i18n="navHome" class="is-active">Home</a>
+      <a href="#/tools" data-nav="tools" data-i18n="navTools">Tools</a>
+      <!-- Hidden until the section has content:
+      <a href="#/research" data-nav="research">Research</a>
+      -->
+    </nav>
+
+    <div class="masthead__actions">
+      <button type="button" id="lang-toggle" class="ctrl-pill ctrl-pill--lang" data-i18n-aria="langToggleAria" aria-label="Switch language">
+        <span data-lang-opt="en" class="is-active">EN</span>
+        <span class="sep" aria-hidden="true">/</span>
+        <span data-lang-opt="zh">中文</span>
+      </button>
+      <button type="button" id="theme-toggle" class="ctrl-pill ctrl-pill--theme" aria-label="Switch to dark mode" title="Switch to dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
 </header>
 
 <div class="page">
@@ -46,43 +82,45 @@
 
         <h1 class="name">Yifei Wu</h1>
 
-      <ul class="contact">
-        <li>
-          <span class="plain">
-            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s5-4.9 5-8A5 5 0 0 0 3 6.5c0 3.1 5 8 5 8Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-            <span>Changsha, China</span>
-          </span>
-        </li>
-        <li>
-          <a href="mailto:2210240103@csu.edu.cn">
-            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.2h13v9.6h-13z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 3.6 8 8.9l6.5-5.3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
-            <span>2210240103@csu.edu.cn</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/yifei5wu" target="_blank" rel="noopener">
-            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8a7.2 7.2 0 0 0-2.3 14c.4.1.5-.2.5-.4v-1.4c-2 .4-2.5-.9-2.5-.9-.4-.9-.9-1.2-.9-1.2-.7-.5 0-.5 0-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.6-.2-3.3-.8-3.3-3.5 0-.8.3-1.4.7-1.9-.1-.2-.3-1 .1-2 0 0 .6-.2 1.9.7a6.6 6.6 0 0 1 3.4 0c1.3-.9 1.9-.7 1.9-.7.4 1 .2 1.8.1 2 .4.5.7 1.1.7 1.9 0 2.7-1.7 3.3-3.3 3.5.3.2.5.7.5 1.4v2.1c0 .2.1.5.5.4A7.2 7.2 0 0 0 8 .8Z" fill="currentColor"/></svg>
-            <span>GitHub</span>
-          </a>
-        </li>
-        <!-- Reserved for future entries: Google Scholar / LinkedIn / CV ... -->
-
-      </ul>
+        <ul class="contact">
+          <li>
+            <span class="plain">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s5-4.9 5-8A5 5 0 0 0 3 6.5c0 3.1 5 8 5 8Z" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="6.5" r="1.8" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+              <span data-i18n="location">Changsha, China</span>
+            </span>
+          </li>
+          <li>
+            <a href="mailto:2210240103@csu.edu.cn">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3.2h13v9.6h-13z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 3.6 8 8.9l6.5-5.3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+              <span>2210240103@csu.edu.cn</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/yifei5wu" target="_blank" rel="noopener">
+              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8a7.2 7.2 0 0 0-2.3 14c.4.1.5-.2.5-.4v-1.4c-2 .4-2.5-.9-2.5-.9-.4-.9-.9-1.2-.9-1.2-.7-.5 0-.5 0-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.6-.2-3.3-.8-3.3-3.5 0-.8.3-1.4.7-1.9-.1-.2-.3-1 .1-2 0 0 .6-.2 1.9.7a6.6 6.6 0 0 1 3.4 0c1.3-.9 1.9-.7 1.9-.7.4 1 .2 1.8.1 2 .4.5.7 1.1.7 1.9 0 2.7-1.7 3.3-3.3 3.5.3.2.5.7.5 1.4v2.1c0 .2.1.5.5.4A7.2 7.2 0 0 0 8 .8Z" fill="currentColor"/></svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+          <!-- Reserved for future entries: Google Scholar / LinkedIn / CV ... -->
+        </ul>
       </div>
 
-      <nav class="toc" data-toc="home" aria-label="Table of contents">
-        <a href="#academic-background">Academic background</a>
-        <a href="#research-and-work-experience">Research experience</a>
+      <nav class="toc" data-toc="home" data-i18n-aria="tocHomeAria" aria-label="Table of contents">
+        <a href="#academic-background" data-scroll-to="academic-background" data-i18n="tocAcademic" class="is-active">Academic background</a>
+        <a href="#research-and-work-experience" data-scroll-to="research-and-work-experience" data-i18n="tocExperience">Research experience</a>
         <!-- Hidden until the section has content:
         <a href="#research-works">Research works</a>
         -->
       </nav>
 
-      <nav class="toc" data-toc="tools" aria-label="Tools navigation" style="display: none;">
-        <a href="#tool-fastolga">FastOLGA</a>
-      </nav>
-
-      <nav class="toc" data-toc="research" aria-label="Research navigation" style="display: none;">
+      <nav class="toc" data-toc="tools" data-i18n-aria="tocToolsAria" aria-label="Tools navigation" style="display: none;">
+        <span class="toc__group">FastOLGA</span>
+        <a href="#tool-overview" data-scroll-to="tool-overview" data-i18n="tocToolOverview" class="is-active">Overview &amp; Motivation</a>
+        <a href="#tool-benchmarks" data-scroll-to="tool-benchmarks" data-i18n="tocToolBenchmarks">Benchmarks</a>
+        <a href="#tool-optimizations" data-scroll-to="tool-optimizations" data-i18n="tocToolOptimizations">Key Optimizations</a>
+        <a href="#tool-usage" data-scroll-to="tool-usage" data-i18n="tocToolUsage">Usage</a>
+        <a href="#tool-limitations" data-scroll-to="tool-limitations" data-i18n="tocToolLimitations">Limitations</a>
+        <a href="#tool-references" data-scroll-to="tool-references" data-i18n="tocToolReferences">References</a>
       </nav>
 
     </div>
@@ -91,232 +129,209 @@
   <!-- ============ Main content ============ -->
   <main class="content">
     <div id="page-container">
-    <article data-page="home">
 
-      <section class="intro">
-        <p>Hi, I'm Yifei Wu, an undergraduate student at <strong>Central South University (CSU)</strong>, majoring in Bioinformatics. My current interests lie in <strong>T-cell immunity</strong> and the <strong>deep learning</strong> methods that support it — I have built a solid foundation in both fields, from sequence-level immune receptor data to the models that learn from it.</p>
-        <p>I am currently working on representation learning and generative modeling of immune repertoires (TRB and BCR), with applications to disease classification.</p>
-      </section>
+      <!-- Home Page -->
+      <article data-page="home">
 
-      <section id="academic-background">
-        <h2>Academic background</h2>
-        <ul class="entries">
-          <li>Bachelor, Central South University (CSU), 2024–2028, Bioinformatics</li>
-        </ul>
-      </section>
+        <section class="intro">
+          <p data-i18n-html="introP1">Hi, I'm Yifei Wu, an undergraduate student at <strong>Central South University (CSU)</strong>, majoring in Bioinformatics. My current interests lie in <strong>T-cell immunity</strong> and the <strong>deep learning</strong> methods that support it — I have built a solid foundation in both fields, from sequence-level immune receptor data to the models that learn from it.</p>
+          <p data-i18n="introP2">I am currently working on representation learning and generative modeling of immune repertoires (TRB and BCR), with applications to disease classification.</p>
+        </section>
 
-      <section id="research-and-work-experience">
-        <h2>Research experience</h2>
-        <ul class="entries entries--experience">
-          <li>
-            <strong>Undergraduate Researcher, Central South University (CSU)</strong>
-            <span class="period">2025–present</span><br>
-            Lab project on representation learning and high-fidelity generation from sparsely observed individual TRB repertoires. Responsible for data preprocessing, model training, and evaluation.
-          </li>
-          <li>
-            <strong>Project Leader, Hunan Provincial Undergraduate Innovation Program</strong>
-            <span class="period">2026–2027</span><br>
-            Developing a multimodal TCR-based disease classification model with deep learning, combining 3D structure prediction, sequence representation learning, and multiple-instance learning.
-          </li>
-          <li>
-            <strong>Antibody Design Platform (BCR)</strong>
-            <span class="period">Jun–Sep 2026</span>
-            <a href="https://github.com/SunPast/GCLSC-2026-CSU/tree/vae-wuyifei" target="_blank" rel="noopener">[GitHub]</a><br>
-            Technical validation, architecture development, and pretraining for a large-scale BCR platform combining latent-space representation learning, conditional latent diffusion, and reinforcement learning for controllable, HER2-oriented antibody design.
-          </li>
-        </ul>
-      </section>
+        <section id="academic-background">
+          <h2 data-i18n="secAcademic">Academic background</h2>
+          <ul class="entries">
+            <li data-i18n="eduItem">Bachelor, Central South University (CSU), 2024–2028, Bioinformatics</li>
+          </ul>
+        </section>
 
-      <!-- Hidden until there is content to show (uncomment to restore):
-      <section id="research-works">
-        <h2>Research works</h2>
-        <ul class="entries entries--empty">
-          <li class="placeholder">Coming soon.</li>
-        </ul>
-      </section>
+        <section id="research-and-work-experience">
+          <h2 data-i18n="secExperience">Research experience</h2>
+          <ul class="entries entries--experience">
+            <li>
+              <strong data-i18n="exp1Title">Undergraduate Researcher, Central South University (CSU)</strong>
+              <span class="period" data-i18n="exp1Period">2025–present</span><br>
+              <span data-i18n="exp1Desc">Lab project on representation learning and high-fidelity generation from sparsely observed individual TRB repertoires. Responsible for data preprocessing, model training, and evaluation.</span>
+            </li>
+            <li>
+              <strong data-i18n="exp2Title">Project Leader, Hunan Provincial Undergraduate Innovation Program</strong>
+              <span class="period" data-i18n="exp2Period">2026–2027</span><br>
+              <span data-i18n="exp2Desc">Developing a multimodal TCR-based disease classification model with deep learning, combining 3D structure prediction, sequence representation learning, and multiple-instance learning.</span>
+            </li>
+            <li>
+              <strong data-i18n="exp3Title">Antibody Design Platform (BCR)</strong>
+              <span class="period" data-i18n="exp3Period">Jun–Sep 2026</span>
+              <a href="https://github.com/SunPast/GCLSC-2026-CSU/tree/vae-wuyifei" target="_blank" rel="noopener">[GitHub]</a><br>
+              <span data-i18n="exp3Desc">Technical validation, architecture development, and pretraining for a large-scale BCR platform combining latent-space representation learning, conditional latent diffusion, and reinforcement learning for controllable, HER2-oriented antibody design.</span>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Hidden until there is content to show (uncomment to restore):
+        <section id="research-works">
+          <h2>Research works</h2>
+          <ul class="entries entries--empty">
+            <li class="placeholder">Coming soon.</li>
+          </ul>
+        </section>
+        -->
+
+        <footer class="footer">
+          <p>&copy; 2026 Yifei Wu</p>
+        </footer>
+
+      </article>
+
+      <!-- Tools Page -->
+      <article data-page="tools" style="display: none;">
+        <section id="tool-fastolga" class="tool-showcase">
+          <header class="tool-showcase__header">
+            <div class="tool-showcase__title-row">
+              <h2>FastOLGA</h2>
+              <a class="tool-showcase__repo" href="https://github.com/yifei5wu/FastOLGA" target="_blank" rel="noopener">
+                <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8a7.2 7.2 0 0 0-2.3 14c.4.1.5-.2.5-.4v-1.4c-2 .4-2.5-.9-2.5-.9-.4-.9-.9-1.2-.9-1.2-.7-.5 0-.5 0-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.6-.2-3.3-.8-3.3-3.5 0-.8.3-1.4.7-1.9-.1-.2-.3-1 .1-2 0 0 .6-.2 1.9.7a6.6 6.6 0 0 1 3.4 0c1.3-.9 1.9-.7 1.9-.7.4 1 .2 1.8.1 2 .4.5.7 1.1.7 1.9 0 2.7-1.7 3.3-3.3 3.5.3.2.5.7.5 1.4v2.1c0 .2.1.5.5.4A7.2 7.2 0 0 0 8 .8Z" fill="currentColor"/></svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+            <p class="tool-showcase__subtitle" data-i18n="toolSubtitle">
+              High-performance immune receptor generation probability (Pgen) computation built on OLGA.
+            </p>
+          </header>
+
+          <div class="tool-metrics">
+            <div class="tool-metric">
+              <span class="tool-metric__value">183,739 seq/s</span>
+              <span class="tool-metric__label" data-i18n="metric32Label">32-thread throughput (1,000,000 TRB)</span>
+            </div>
+            <div class="tool-metric">
+              <span class="tool-metric__value">39,479 seq/s</span>
+              <span class="tool-metric__label" data-i18n="metric1Label">Single-thread throughput</span>
+            </div>
+          </div>
+
+          <div id="tool-overview" class="tool-section">
+            <h3 data-i18n="toolOverviewTitle">Overview &amp; Motivation</h3>
+            <p data-i18n-html="toolOverviewP1">
+              FastOLGA is an architecture and algorithm engineering optimization of OLGA for computing generation probabilities (Pgen) of T-cell receptor (TCR) and B-cell receptor (BCR) CDR3 sequences generated through V(D)J recombination. Motivated by bottlenecks encountered when training and running models like <em>tcrsep</em>, it makes large-scale repertoire Pgen computation practical while preserving exact numerical results, the <code>olga</code> Python API, and CLI commands (<code>olga-compute_pgen</code>, <code>olga-generate_sequences</code>).
+            </p>
+            <p class="tool-code-avail" data-i18n-html="toolCodeAvail">
+              <strong>Code availability:</strong> The source code and benchmark scripts are available at <a href="https://github.com/yifei5wu/FastOLGA" target="_blank" rel="noopener">yifei5wu/FastOLGA</a>.
+            </p>
+          </div>
+
+          <div id="tool-benchmarks" class="tool-section">
+            <h3 data-i18n="toolBenchTitle">Benchmarks</h3>
+
+            <figure class="work-entry__figure" data-lightbox tabindex="0" role="button" aria-label="Preview Figure 1">
+              <div class="figure-frame">
+                <span class="figure-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5M7 5v4M5 7h4"/></svg>
+                  <span data-i18n="zoomHint">Zoom</span>
+                </span>
+                <img src="assets/figures/benchmark_runtime.png" alt="FastOLGA runtime comparison across dataset sizes" width="2167" height="772" loading="lazy">
+              </div>
+              <figcaption data-i18n="fig1Caption">Figure 1: Wall-clock runtime comparison across human TRB datasets.</figcaption>
+            </figure>
+
+            <figure class="work-entry__figure" data-lightbox tabindex="0" role="button" aria-label="Preview Figure 2">
+              <div class="figure-frame">
+                <span class="figure-zoom-badge" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5M7 5v4M5 7h4"/></svg>
+                  <span data-i18n="zoomHint">Zoom</span>
+                </span>
+                <img src="assets/figures/benchmark_thread_runtime.png" alt="FastOLGA thread scaling benchmark" width="1655" height="839" loading="lazy">
+              </div>
+              <figcaption data-i18n="fig2Caption">Figure 2: Thread-scaling runtime comparison (1 to 32 threads).</figcaption>
+            </figure>
+
+            <table class="tool-table">
+              <thead>
+                <tr>
+                  <th data-i18n="thThreads">Threads</th>
+                  <th data-i18n="thThroughput">Throughput (1,000,000 human TRB CDR3)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>39,479 seq/s</td></tr>
+                <tr><td>2</td><td>67,516 seq/s</td></tr>
+                <tr><td>4</td><td>101,932 seq/s</td></tr>
+                <tr><td>8</td><td>136,116 seq/s</td></tr>
+                <tr><td>16</td><td>167,692 seq/s</td></tr>
+                <tr><td>32</td><td>183,739 seq/s</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="tool-optimizations" class="tool-section">
+            <h3 data-i18n="toolOptTitle">Key Optimizations</h3>
+            <ul class="tool-list">
+              <li data-i18n-html="opt1"><strong>Workflow separation:</strong> Profiled end-to-end Pgen computation and decoupled Python orchestration overhead from numerical kernels.</li>
+              <li data-i18n-html="opt2"><strong>DP reformulation:</strong> Reformulated dynamic programming and precomputed reusable model-level tables to eliminate redundant work across sequences.</li>
+              <li data-i18n-html="opt3"><strong>JIT-compiled kernels:</strong> Moved hot germline-alignment and insertion/deletion kernels to Numba JIT with flat contiguous arrays.</li>
+              <li data-i18n-html="opt4"><strong>Batched preparation:</strong> Batched sequence encoding and V/J mask preparation while reusing shared model data.</li>
+              <li data-i18n-html="opt5"><strong>Adaptive pipeline:</strong> Introduced an adaptive multi-threaded block pipeline that overlaps preparation and computation.</li>
+            </ul>
+          </div>
+
+          <div id="tool-usage" class="tool-section">
+            <h3 data-i18n="toolUsageTitle">Usage</h3>
+            <p data-i18n-html="toolUsageP1">
+              FastOLGA does not change the original invocation pattern, command-line options, or Python API. For complete usage documentation and examples, see the original OLGA repository:
+              <a href="https://github.com/statbiophys/OLGA" target="_blank" rel="noopener">statbiophys/OLGA</a>.
+            </p>
+          </div>
+
+          <div id="tool-limitations" class="tool-section">
+            <h3 data-i18n="toolLimTitle">Limitations</h3>
+            <ol class="tool-list">
+              <li data-i18n="lim1">Due to computational resource and time constraints, we did not conduct large-scale benchmarks against the complete reference implementation; the speedups observed in real-world applications may differ.</li>
+              <li data-i18n="lim2">This project focuses primarily on engineering optimizations and makes limited contributions to the underlying mathematical principles. Further CPU-side engineering optimizations are expected to yield diminishing returns.</li>
+            </ol>
+          </div>
+
+          <div id="tool-references" class="tool-section">
+            <h3 data-i18n="toolRefTitle">References</h3>
+            <ol class="tool-refs">
+              <li>Sethna Z, Elhanati Y, Callan CG Jr, Walczak AM, Mora T. OLGA: fast computation of generation probabilities of B- and T-cell receptor amino acid sequences and motifs. <em>Bioinformatics</em>. 2019;35(17):2974-2981. doi: <a href="https://doi.org/10.1093/bioinformatics/btz035" target="_blank" rel="noopener">10.1093/bioinformatics/btz035</a>.</li>
+              <li>Marcou Q, Mora T, Walczak AM. High-throughput immune repertoire analysis with IGoR. <em>Nature Communications</em>. 2018;9:561. doi: <a href="https://doi.org/10.1038/s41467-018-02832-w" target="_blank" rel="noopener">10.1038/s41467-018-02832-w</a>.</li>
+              <li>Murugan A, Mora T, Walczak AM, Callan CG Jr. Statistical inference of the generation probability of T-cell receptors from sequence repertoires. <em>Proceedings of the National Academy of Sciences</em>. 2012;109(40):16161-16166. doi: <a href="https://doi.org/10.1073/pnas.1212755109" target="_blank" rel="noopener">10.1073/pnas.1212755109</a>.</li>
+              <li>Lam SK, Pitrou A, Seibert S. Numba: a LLVM-based Python JIT compiler. <em>Proceedings of the Second Workshop on the LLVM Compiler Infrastructure in HPC (LLVM-HPC 2015)</em>. 2015. doi: <a href="https://doi.org/10.1145/2833157.2833162" target="_blank" rel="noopener">10.1145/2833157.2833162</a>.</li>
+              <li>A Comparative Study of OpenMP Scheduling Algorithm Selection Strategies. <em>arXiv:2507.20312</em>. 2025. <a href="https://arxiv.org/abs/2507.20312" target="_blank" rel="noopener">https://arxiv.org/abs/2507.20312</a>.</li>
+            </ol>
+          </div>
+        </section>
+
+        <footer class="footer">
+          <p>&copy; 2026 Yifei Wu</p>
+        </footer>
+      </article>
+
+      <!-- Hidden until the section has content:
+      <article data-page="research" style="display: none;">
+        <footer class="footer">
+          <p>&copy; 2026 Yifei Wu</p>
+        </footer>
+      </article>
       -->
 
-      <footer class="footer">
-        <p>&copy; 2026 Yifei Wu</p>
-      </footer>
-
-    </article>
-
-    <article data-page="tools" style="display: none;">
-      <section id="tool-fastolga" class="tool-showcase">
-        <header class="tool-showcase__header">
-          <div class="tool-showcase__title-row">
-            <h2>FastOLGA</h2>
-            <a class="tool-showcase__repo" href="https://github.com/yifei5wu/FastOLGA" target="_blank" rel="noopener">
-              <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 .8a7.2 7.2 0 0 0-2.3 14c.4.1.5-.2.5-.4v-1.4c-2 .4-2.5-.9-2.5-.9-.4-.9-.9-1.2-.9-1.2-.7-.5 0-.5 0-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.6-.2-3.3-.8-3.3-3.5 0-.8.3-1.4.7-1.9-.1-.2-.3-1 .1-2 0 0 .6-.2 1.9.7a6.6 6.6 0 0 1 3.4 0c1.3-.9 1.9-.7 1.9-.7.4 1 .2 1.8.1 2 .4.5.7 1.1.7 1.9 0 2.7-1.7 3.3-3.3 3.5.3.2.5.7.5 1.4v2.1c0 .2.1.5.5.4A7.2 7.2 0 0 0 8 .8Z" fill="currentColor"/></svg>
-              <span>GitHub</span>
-            </a>
-          </div>
-          <p class="tool-showcase__subtitle">
-            High-performance immune receptor generation probability (Pgen) computation built on OLGA.
-          </p>
-        </header>
-
-        <div class="tool-metrics">
-          <div class="tool-metric">
-            <span class="tool-metric__value">183,739 seq/s</span>
-            <span class="tool-metric__label">32-thread throughput (1,000,000 TRB)</span>
-          </div>
-          <div class="tool-metric">
-            <span class="tool-metric__value">39,479 seq/s</span>
-            <span class="tool-metric__label">Single-thread throughput</span>
-          </div>
-        </div>
-
-        <div class="tool-section">
-          <h3>Overview &amp; Motivation</h3>
-          <p>
-            FastOLGA is an architecture and algorithm engineering optimization of OLGA for computing generation probabilities (Pgen) of T-cell receptor (TCR) and B-cell receptor (BCR) CDR3 sequences generated through V(D)J recombination. Motivated by bottlenecks encountered when training and running models like <em>tcrsep</em>, it makes large-scale repertoire Pgen computation practical while preserving exact numerical results, the <code>olga</code> Python API, and CLI commands (<code>olga-compute_pgen</code>, <code>olga-generate_sequences</code>).
-          </p>
-          <p style="margin-top: 10px;">
-            <strong>Code availability:</strong> The source code and benchmark scripts are available at <a href="https://github.com/yifei5wu/FastOLGA" target="_blank" rel="noopener">yifei5wu/FastOLGA</a>.
-          </p>
-        </div>
-
-        <div class="tool-section">
-          <h3>Benchmarks</h3>
-          <figure class="work-entry__figure">
-            <img src="assets/figures/benchmark_runtime.png" alt="FastOLGA runtime comparison across dataset sizes">
-            <figcaption>Figure 1: Wall-clock runtime comparison across human TRB datasets.</figcaption>
-          </figure>
-          <figure class="work-entry__figure">
-            <img src="assets/figures/benchmark_thread_runtime.png" alt="FastOLGA thread scaling benchmark">
-            <figcaption>Figure 2: Thread-scaling runtime comparison (1 to 32 threads).</figcaption>
-          </figure>
-
-          <table class="tool-table">
-            <thead>
-              <tr>
-                <th>Threads</th>
-                <th>Throughput (1,000,000 human TRB CDR3)</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td>1</td><td>39,479 seq/s</td></tr>
-              <tr><td>2</td><td>67,516 seq/s</td></tr>
-              <tr><td>4</td><td>101,932 seq/s</td></tr>
-              <tr><td>8</td><td>136,116 seq/s</td></tr>
-              <tr><td>16</td><td>167,692 seq/s</td></tr>
-              <tr><td>32</td><td>183,739 seq/s</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="tool-section">
-          <h3>Key Optimizations</h3>
-          <ul class="tool-list">
-            <li><strong>Workflow separation:</strong> Profiled end-to-end Pgen computation and decoupled Python orchestration overhead from numerical kernels.</li>
-            <li><strong>DP reformulation:</strong> Reformulated dynamic programming and precomputed reusable model-level tables to eliminate redundant work across sequences.</li>
-            <li><strong>JIT-compiled kernels:</strong> Moved hot germline-alignment and insertion/deletion kernels to Numba JIT with flat contiguous arrays.</li>
-            <li><strong>Batched preparation:</strong> Batched sequence encoding and V/J mask preparation while reusing shared model data.</li>
-            <li><strong>Adaptive pipeline:</strong> Introduced an adaptive multi-threaded block pipeline that overlaps preparation and computation.</li>
-          </ul>
-        </div>
-
-        <div class="tool-section">
-          <h3>Usage</h3>
-          <p>
-            FastOLGA does not change the original invocation pattern, command-line options, or Python API. For complete usage documentation and examples, see the original OLGA repository:
-            <a href="https://github.com/statbiophys/OLGA" target="_blank" rel="noopener">statbiophys/OLGA</a>.
-          </p>
-        </div>
-
-        <div class="tool-section">
-          <h3>Limitations</h3>
-          <ol class="tool-list">
-            <li>Due to computational resource and time constraints, we did not conduct large-scale benchmarks against the complete reference implementation; the speedups observed in real-world applications may differ.</li>
-            <li>This project focuses primarily on engineering optimizations and makes limited contributions to the underlying mathematical principles. Further CPU-side engineering optimizations are expected to yield diminishing returns.</li>
-          </ol>
-        </div>
-
-        <div class="tool-section">
-          <h3>References</h3>
-          <ol class="tool-refs">
-            <li>Sethna Z, Elhanati Y, Callan CG Jr, Walczak AM, Mora T. OLGA: fast computation of generation probabilities of B- and T-cell receptor amino acid sequences and motifs. <em>Bioinformatics</em>. 2019;35(17):2974-2981. doi: <a href="https://doi.org/10.1093/bioinformatics/btz035" target="_blank" rel="noopener">10.1093/bioinformatics/btz035</a>.</li>
-            <li>Marcou Q, Mora T, Walczak AM. High-throughput immune repertoire analysis with IGoR. <em>Nature Communications</em>. 2018;9:561. doi: <a href="https://doi.org/10.1038/s41467-018-02832-w" target="_blank" rel="noopener">10.1038/s41467-018-02832-w</a>.</li>
-            <li>Murugan A, Mora T, Walczak AM, Callan CG Jr. Statistical inference of the generation probability of T-cell receptors from sequence repertoires. <em>Proceedings of the National Academy of Sciences</em>. 2012;109(40):16161-16166. doi: <a href="https://doi.org/10.1073/pnas.1212755109" target="_blank" rel="noopener">10.1073/pnas.1212755109</a>.</li>
-            <li>Lam SK, Pitrou A, Seibert S. Numba: a LLVM-based Python JIT compiler. <em>Proceedings of the Second Workshop on the LLVM Compiler Infrastructure in HPC (LLVM-HPC 2015)</em>. 2015. doi: <a href="https://doi.org/10.1145/2833157.2833162" target="_blank" rel="noopener">10.1145/2833157.2833162</a>.</li>
-            <li>A Comparative Study of OpenMP Scheduling Algorithm Selection Strategies. <em>arXiv:2507.20312</em>. 2025. <a href="https://arxiv.org/abs/2507.20312" target="_blank" rel="noopener">https://arxiv.org/abs/2507.20312</a>.</li>
-          </ol>
-        </div>
-      </section>
-
-      <footer class="footer">
-        <p>&copy; 2026 Yifei Wu</p>
-      </footer>
-    </article>
-
-    <article data-page="research" style="display: none;">
-      <footer class="footer">
-        <p>&copy; 2026 Yifei Wu</p>
-      </footer>
-    </article>
     </div>
   </main>
 
 </div>
 
-<script>
-(function () {
-  var container = document.getElementById('page-container');
-  var pages = Array.prototype.slice.call(container.querySelectorAll('[data-page]'));
-  var tocs = Array.prototype.slice.call(document.querySelectorAll('.toc[data-toc]'));
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.masthead__nav a[data-nav]'));
-  var FADE_MS = 180;
-  var current = null;
+<!-- Figure Lightbox -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+  <button type="button" id="lightbox-close" class="lightbox__close" data-i18n-aria="lightboxCloseAria" aria-label="Close preview">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M18 6 6 18M6 6l12 12"/>
+    </svg>
+  </button>
+  <div class="lightbox__stage">
+    <img id="lightbox-img" src="" alt="">
+    <div id="lightbox-caption" class="lightbox__caption"></div>
+  </div>
+</div>
 
-  function nameFromHash() {
-    var h = window.location.hash;
-    if (h.indexOf('#/') !== 0) return null; // in-page anchor, not a page route
-    return h.slice(2) || 'home';
-  }
-
-  function findPage(name) {
-    for (var i = 0; i < pages.length; i++) {
-      if (pages[i].getAttribute('data-page') === name) return pages[i];
-    }
-    return null;
-  }
-
-  function render(name) {
-    var target = findPage(name) || findPage('home');
-    var targetName = target.getAttribute('data-page');
-    document.body.setAttribute('data-active-page', targetName);
-    pages.forEach(function (p) { p.style.display = p === target ? '' : 'none'; });
-    tocs.forEach(function (t) {
-      t.style.display = t.getAttribute('data-toc') === targetName ? '' : 'none';
-    });
-    current = target;
-    navLinks.forEach(function (a) {
-      a.classList.toggle('is-active', a.getAttribute('data-nav') === targetName);
-    });
-  }
-
-  function navigate(name) {
-    var target = findPage(name) || findPage('home');
-    if (target === current) return;
-    container.style.opacity = '0';
-    window.setTimeout(function () {
-      render(name);
-      window.scrollTo(0, 0);
-      container.style.opacity = '1';
-    }, FADE_MS);
-  }
-
-  window.addEventListener('hashchange', function () {
-    var name = nameFromHash();
-    if (name === null) return; // let in-page anchors scroll normally
-    navigate(name);
-  });
-
-  render(nameFromHash() || 'home');
-})();
-</script>
-
+<script src="assets/js/main.js"></script>
 </body>
 </html>
